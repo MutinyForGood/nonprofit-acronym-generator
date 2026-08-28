@@ -28,11 +28,46 @@ describe("candidate integrity and ranking", () => {
     if (!result.valid) expect(result.failure.reasons).toContain("acronym repeats a previous result");
   });
 
-  it("prefers a comic word or bureaucratic initialism and deterministically breaks ties", () => {
+  it("ranks valid candidates deterministically without preferred-word bias", () => {
     const candidates = [GGC, DRIP, BLOAT, SNORT];
     const selected = selectCandidate(candidates, []);
-    expect(selected.candidate?.acronym).toBe("BLOAT");
+    expect(selected.candidate?.acronym).toBe("DRIP");
     expect(selectCandidate(candidates, []).candidate?.acronym).toBe(selected.candidate?.acronym);
+  });
+
+  it("scores all structurally equivalent comic words equally", () => {
+    const fudge = {
+      ...BLOAT,
+      acronym: "FUDGE",
+      expandedName: "Federation for Universal Development, Governance & Equity",
+      letterMap: [
+        { letter: "F", word: "Federation" },
+        { letter: "U", word: "Universal" },
+        { letter: "D", word: "Development" },
+        { letter: "G", word: "Governance" },
+        { letter: "E", word: "Equity" },
+      ],
+    };
+    const pants = {
+      ...BLOAT,
+      acronym: "PANTS",
+      expandedName: "Platform for Aligned Networks, Transformation & Strategy",
+      letterMap: [
+        { letter: "P", word: "Platform" },
+        { letter: "A", word: "Aligned" },
+        { letter: "N", word: "Networks" },
+        { letter: "T", word: "Transformation" },
+        { letter: "S", word: "Strategy" },
+      ],
+    };
+    const fudgeResult = validateAndScoreCandidate(fudge, []);
+    const pantsResult = validateAndScoreCandidate(pants, []);
+
+    expect(fudgeResult.valid).toBe(true);
+    expect(pantsResult.valid).toBe(true);
+    if (fudgeResult.valid && pantsResult.valid) {
+      expect(fudgeResult.score).toBe(pantsResult.score);
+    }
   });
 
   it("rejects earnest campaign words even when their acronym math works", () => {
@@ -68,6 +103,24 @@ describe("candidate integrity and ranking", () => {
     expect(result.valid).toBe(false);
     if (!result.valid) {
       expect(result.failure.reasons).toContain("flourish appears to end mid-thought");
+    }
+  });
+
+  it("rejects a flourish long enough to be clipped by structured output", () => {
+    const clipped = {
+      ...BLOAT,
+      flourish: {
+        ...BLOAT.flourish,
+        value:
+          "The board approved a complete sentence that remains strategically aligned while adding unnecessary stakeholder language until the structured field reaches its clipping boundary.",
+      },
+    };
+    const result = validateAndScoreCandidate(clipped, []);
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.failure.reasons).toContain(
+        "flourish exceeds the safe complete-thought length",
+      );
     }
   });
 

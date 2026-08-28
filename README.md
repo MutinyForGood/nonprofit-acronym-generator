@@ -73,6 +73,9 @@ the app for high-volume or abuse-sensitive production traffic.
   wordmark expands into the full product name on desktop hover and keyboard focus.
 - `src/lib/landing-copy.ts` contains 36 insider questions and 48 rotating example
   causes. Questions rotate on reset and placeholders rotate while the input is idle.
+- `src/lib/acronym-copy.ts` contains 131 unique comic-word acronyms. A deterministic
+  server-side shuffle supplies only 16 per request, so the model receives a fresh
+  working set instead of repeatedly anchoring on a few static examples.
 - `src/lib/loading-copy.ts` contains more than 130 nonprofit-insider loading lines and
   the randomized staged-sequence builder. The interface replaces one status at a time;
   each status remains visible for approximately 2.2 seconds, and reduced-motion users
@@ -87,7 +90,8 @@ the app for high-volume or abuse-sensitive production traffic.
   boundary. It asks for four candidates in one call.
 - `src/lib/candidate.ts` validates letter-map integrity, mapped-word order, acronym
   length, prior-result avoidance, mission/flourish bounds, and recognizable-name
-  collisions, then ranks valid candidates deterministically.
+  collisions, then ranks valid candidates deterministically. Comic words receive
+  equal structural scoring; FUDGE, HONK, and other former favorites have no bonus.
 - `src/server/generate.ts` selects the best valid candidate and makes exactly one
   repair call only when the initial four candidates all fail.
 - `src/app/api/generate/route.ts` validates body size and input, clamps absurdity,

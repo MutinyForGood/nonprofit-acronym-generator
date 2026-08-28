@@ -87,6 +87,11 @@ Complete — all six milestones and the definition of done have been validated.
   nonprofit impact, and growth activation. Each request now gives the four candidates
   distinct, category-balanced 12-term palettes and four different mission voices.
   Candidate validation also rejects institutional artifacts that end mid-thought.
+- Completed revision 9 acronym variety: replaced the 21-word preference loop and 10
+  static prompt examples with a 131-word bank, deterministically shuffled to a fresh
+  16-word subset per request. All comic words now receive equal structural scoring.
+  Live samples produced GRUNT, PUFF, WHOMP, and ZOOM instead of recurring FUDGE/HONK.
+  Artifact guidance and validation were also tightened to avoid character-limit clips.
 
 ## Validation log
 
@@ -168,6 +173,15 @@ Complete — all six milestones and the definition of done have been validated.
 | Revision 8 | Post-polish lint/typecheck/API/build | PASS |
 | Revision 8 | Netlify production deploy | PASS — deploy `6a91b11af57b8f114dddcdd5` |
 | Revision 8 | Public `POST /api/generate` | PASS — MELD in 14.53s with a complete flourish |
+| Revision 9 | `npm run lint` | PASS |
+| Revision 9 | `npm run typecheck` | PASS |
+| Revision 9 | `npm run test:unit` | PASS — 30 tests |
+| Revision 9 | `npm run test:api` | PASS — 9 tests |
+| Revision 9 | Live localhost generation | PASS — GRUNT, PUFF, WHOMP, and ZOOM observed across rotated requests |
+| Revision 9 | `npm run test:e2e` | PASS — 9 flows |
+| Revision 9 | `npm run build` | PASS |
+| Revision 9 | Netlify production deploy | PASS — deploy `6a91b3f9ad48163053551e5e` |
+| Revision 9 | Public `POST /api/generate` | PASS — TOOT in 19.46s with a complete artifact |
 | 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
 | 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
 | 6 | Built-client secret scan | PASS |

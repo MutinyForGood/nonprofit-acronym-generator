@@ -21,12 +21,6 @@ const TOO_EARNEST_WORD_ACRONYMS = new Set([
   "TABLE", "WAVE", "WELL", "WILD",
 ]);
 
-const COMIC_WORD_ACRONYMS = new Set([
-  "BLOAT", "CHAOS", "CLAP", "FLAIL", "FUDGE", "GALA", "GASP", "GLOP",
-  "GRIFT", "HONK", "MOIST", "PIVOT", "SLUSH", "SNORT", "SPORK", "SWELL",
-  "VAGUE", "WHIFF", "YAP", "YIKES", "ZOOM",
-]);
-
 const INCOMPLETE_TERMINAL_WORDS = new Set([
   "a", "an", "and", "are", "at", "but", "by", "for", "from", "in", "is",
   "of", "on", "or", "that", "the", "to", "was", "were", "which", "whose", "with",
@@ -113,6 +107,9 @@ export function validateAndScoreCandidate(
   if (candidate.flourish.value.trim().split(/\s+/u).length > 24) {
     reasons.push("flourish is too long");
   }
+  if (candidate.flourish.value.trim().length > 160) {
+    reasons.push("flourish exceeds the safe complete-thought length");
+  }
   const flourishWords = candidate.flourish.value.trim().split(/\s+/u);
   const flourishEnding = normalizeWord(flourishWords.at(-1) ?? "");
   if (INCOMPLETE_TERMINAL_WORDS.has(flourishEnding)) {
@@ -135,7 +132,7 @@ export function validateAndScoreCandidate(
 
   let score = 100;
   if (candidate.acronymKind === "initialism") score += 30;
-  if (candidate.acronymKind === "word") score += COMIC_WORD_ACRONYMS.has(acronym) ? 46 : 12;
+  if (candidate.acronymKind === "word") score += 30;
   if (acronym.length >= 4 && acronym.length <= 5) score += 10;
   if (missionWords >= 42 && missionWords <= 68) score += 16;
   const nameWords = countWords(candidate.expandedName);

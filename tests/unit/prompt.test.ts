@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MISSION_LINGO_CATEGORIES,
   MISSION_VOICES,
+  SYSTEM_PROMPT,
   buildModelUserData,
 } from "@/server/prompt";
 
@@ -19,6 +20,18 @@ describe("server-assigned comedy variation", () => {
     });
     expect(next.artifactFocus).not.toBe(first.artifactFocus);
     expect(next.missionLingoPalettes).not.toEqual(first.missionLingoPalettes);
+    expect(next.comicWordCandidates).not.toEqual(first.comicWordCandidates);
+  });
+
+  it("uses request-specific comic candidates without static favorite examples", () => {
+    const data = buildModelUserData({
+      cause: "clean water",
+      absurdityLevel: 3,
+      previousAcronyms: [],
+    });
+    expect(data.comicWordCandidates).toHaveLength(16);
+    expect(new Set(data.comicWordCandidates)).toHaveLength(16);
+    expect(SYSTEM_PROMPT).not.toMatch(/\b(?:BLOAT|FUDGE|HONK|SNORT)\b/u);
   });
 
   it("maintains a broad, unique corporate and marketing lingo bank", () => {

@@ -82,6 +82,11 @@ Complete — all six milestones and the definition of done have been validated.
 - Completed revision 7 loading cadence: doubled each rotating loading phrase from
   1.1 seconds to 2.2 seconds while preserving one-at-a-time replacement and the
   stable reduced-motion experience.
+- Completed revision 8 mission variety: added 96 unique phrases spanning authenticity
+  and centering, brand and marketing, corporate transformation, strategy consulting,
+  nonprofit impact, and growth activation. Each request now gives the four candidates
+  distinct, category-balanced 12-term palettes and four different mission voices.
+  Candidate validation also rejects institutional artifacts that end mid-thought.
 
 ## Validation log
 
@@ -153,6 +158,16 @@ Complete — all six milestones and the definition of done have been validated.
 | Revision 7 | `npm run test:e2e:visual` | PASS — 3 viewports inspected |
 | Revision 7 | `npm run build` | PASS |
 | Revision 7 | Netlify production deploy | PASS — deploy `6a91aeda99ce0c050776fabe`, public HTTP 200 |
+| Revision 8 | `npm run lint` | PASS |
+| Revision 8 | `npm run typecheck` | PASS |
+| Revision 8 | `npm run test:unit` | PASS — 25 tests |
+| Revision 8 | `npm run test:api` | PASS — 9 tests |
+| Revision 8 | Live localhost generation | PASS — 3/3 HTTP 200; captured RUG and HONK missions use distinct jargon bundles |
+| Revision 8 | `npm run test:e2e` | PASS — 9 flows |
+| Revision 8 | `npm run build` | PASS |
+| Revision 8 | Post-polish lint/typecheck/API/build | PASS |
+| Revision 8 | Netlify production deploy | PASS — deploy `6a91b11af57b8f114dddcdd5` |
+| Revision 8 | Public `POST /api/generate` | PASS — MELD in 14.53s with a complete flourish |
 | 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
 | 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
 | 6 | Built-client secret scan | PASS |

@@ -56,6 +56,21 @@ describe("candidate integrity and ranking", () => {
     }
   });
 
+  it("rejects an institutional flourish that ends mid-thought", () => {
+    const truncated = {
+      ...BLOAT,
+      flourish: {
+        ...BLOAT.flourish,
+        value: "The program director supervises six fellows whose contract is",
+      },
+    };
+    const result = validateAndScoreCandidate(truncated, []);
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.failure.reasons).toContain("flourish appears to end mid-thought");
+    }
+  });
+
   it("returns failures when every candidate is malformed", () => {
     const repeated = [BLOAT, SNORT, GGC, DRIP];
     const selected = selectCandidate(repeated, repeated.map((candidate) => candidate.acronym));

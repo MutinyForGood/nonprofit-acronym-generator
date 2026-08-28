@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildModelUserData } from "@/server/prompt";
+import {
+  MISSION_LINGO_CATEGORIES,
+  MISSION_VOICES,
+  buildModelUserData,
+} from "@/server/prompt";
 
 describe("server-assigned comedy variation", () => {
   it("rotates artifact categories as a session accumulates acronyms", () => {
@@ -14,6 +18,46 @@ describe("server-assigned comedy variation", () => {
       previousAcronyms: ["SNORT"],
     });
     expect(next.artifactFocus).not.toBe(first.artifactFocus);
+    expect(next.missionLingoPalettes).not.toEqual(first.missionLingoPalettes);
+  });
+
+  it("maintains a broad, unique corporate and marketing lingo bank", () => {
+    const terms = Object.values(MISSION_LINGO_CATEGORIES).flat();
+    expect(terms).toHaveLength(96);
+    expect(new Set(terms)).toHaveLength(96);
+    expect(terms).toEqual(
+      expect.arrayContaining([
+        "authenticity at scale",
+        "centering lived experience",
+        "brand purpose",
+        "message-market fit",
+        "thought-leadership platform",
+        "cross-functional alignment",
+        "community-led growth",
+      ]),
+    );
+  });
+
+  it("assigns four distinct, category-balanced mission palettes and voices", () => {
+    const data = buildModelUserData({
+      cause: "public libraries",
+      absurdityLevel: 3,
+      previousAcronyms: [],
+    });
+    const authenticityTerms = new Set<string>(
+      MISSION_LINGO_CATEGORIES.authenticityAndCentering,
+    );
+
+    expect(data.missionLingoPalettes).toHaveLength(4);
+    for (const palette of data.missionLingoPalettes) {
+      expect(palette).toHaveLength(12);
+      expect(new Set(palette)).toHaveLength(12);
+      expect(palette.filter((term) => authenticityTerms.has(term))).toHaveLength(2);
+    }
+    expect(new Set(data.missionLingoPalettes.flat())).toHaveLength(48);
+    expect(data.missionVoices).toHaveLength(4);
+    expect(new Set(data.missionVoices)).toHaveLength(4);
+    expect(MISSION_VOICES.length).toBeGreaterThanOrEqual(16);
   });
 
   it("distributes both comic words and bureaucratic initialisms across causes", () => {

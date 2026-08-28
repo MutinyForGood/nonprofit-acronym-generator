@@ -27,6 +27,11 @@ const COMIC_WORD_ACRONYMS = new Set([
   "VAGUE", "WHIFF", "YAP", "YIKES", "ZOOM",
 ]);
 
+const INCOMPLETE_TERMINAL_WORDS = new Set([
+  "a", "an", "and", "are", "at", "but", "by", "for", "from", "in", "is",
+  "of", "on", "or", "that", "the", "to", "was", "were", "which", "whose", "with",
+]);
+
 export type CandidateFailure = {
   candidate: string;
   reasons: string[];
@@ -107,6 +112,11 @@ export function validateAndScoreCandidate(
   }
   if (candidate.flourish.value.trim().split(/\s+/u).length > 24) {
     reasons.push("flourish is too long");
+  }
+  const flourishWords = candidate.flourish.value.trim().split(/\s+/u);
+  const flourishEnding = normalizeWord(flourishWords.at(-1) ?? "");
+  if (INCOMPLETE_TERMINAL_WORDS.has(flourishEnding)) {
+    reasons.push("flourish appears to end mid-thought");
   }
   if (
     RECOGNIZABLE_ORGANIZATIONS.some(

@@ -80,7 +80,9 @@ the app for high-volume or abuse-sensitive production traffic.
 - `src/server/prompt.ts` is the single immutable generation prompt. Raw cause text is
   serialized into a separate user message and is always treated as untrusted data.
   A stable server-side variation seed rotates comic-word versus bureaucratic-
-  initialism mode and the requested institutional-artifact category.
+  initialism mode and the requested institutional-artifact category. It also maintains
+  a 96-term corporate/nonprofit/marketing lexicon and assigns four category-balanced
+  12-term mission palettes plus distinct writing voices on every model request.
 - `src/server/openai-provider.ts` contains the Responses API and Structured Outputs
   boundary. It asks for four candidates in one call.
 - `src/lib/candidate.ts` validates letter-map integrity, mapped-word order, acronym

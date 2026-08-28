@@ -1,5 +1,135 @@
 import { FLOURISH_CATEGORIES } from "@/lib/schemas";
 
+export const MISSION_LINGO_CATEGORIES = {
+  authenticityAndCentering: [
+    "authenticity at scale",
+    "authentic engagement",
+    "values-aligned authenticity",
+    "radical authenticity",
+    "centering lived experience",
+    "centering community voice",
+    "human-centered co-creation",
+    "community-centered design",
+    "voice-forward participation",
+    "lived-experience leadership",
+    "participatory sensemaking",
+    "relational accountability",
+    "belonging-centered practice",
+    "trust-centered engagement",
+    "nothing-about-us-without-us alignment",
+    "proximate narrative ownership",
+  ],
+  brandAndMarketing: [
+    "brand purpose",
+    "purpose-led positioning",
+    "narrative strategy",
+    "message-market fit",
+    "audience journey orchestration",
+    "omnichannel storytelling",
+    "earned-media flywheel",
+    "share-of-voice expansion",
+    "brand salience",
+    "content ecosystem",
+    "campaign architecture",
+    "thought-leadership platform",
+    "category-defining storytelling",
+    "values-forward messaging",
+    "reputation activation",
+    "community-powered brand affinity",
+  ],
+  corporateTransformation: [
+    "cross-functional alignment",
+    "enterprise-grade empathy",
+    "end-to-end transformation",
+    "360-degree stakeholder value",
+    "best-in-class collaboration",
+    "future-proof operating model",
+    "scalable value creation",
+    "change-management readiness",
+    "organizational agility",
+    "innovation pipeline",
+    "growth-mindset enablement",
+    "core-competency activation",
+    "high-impact deliverables",
+    "strategic whitespace",
+    "operational excellence",
+    "value-proposition optimization",
+  ],
+  strategyAndConsulting: [
+    "north-star alignment",
+    "strategic foresight",
+    "adaptive roadmap",
+    "design-thinking sprint",
+    "learning agenda",
+    "feedback-loop optimization",
+    "matrixed governance",
+    "knowledge activation",
+    "continuous-improvement cadence",
+    "emergent strategy",
+    "stakeholder mapping",
+    "proof-point development",
+    "workstream integration",
+    "scenario-planning lens",
+    "decision-useful insights",
+    "outcomes-oriented framework",
+  ],
+  nonprofitAndImpact: [
+    "systems-change architecture",
+    "collective-impact infrastructure",
+    "capacity-building pathway",
+    "locally led solutions",
+    "movement-building ecosystem",
+    "theory-of-change fidelity",
+    "impact-measurement stack",
+    "resource-mobilization strategy",
+    "multi-stakeholder convening",
+    "community-of-practice leverage",
+    "participatory grantmaking",
+    "trust-based philanthropy",
+    "proximate leadership",
+    "intersectional equity lens",
+    "funder-aligned sustainability",
+    "mission-critical unrestrictedness",
+  ],
+  growthAndActivation: [
+    "conversion-pathway activation",
+    "engagement-funnel stewardship",
+    "acquisition-to-advocacy journey",
+    "organic reach optimization",
+    "growth-loop acceleration",
+    "community-led growth",
+    "retention architecture",
+    "behavior-change funnel",
+    "activation-energy reduction",
+    "strategic amplification",
+    "network-effect cultivation",
+    "momentum flywheel",
+    "high-intent touchpoints",
+    "always-on engagement",
+    "channel-agnostic activation",
+    "measurable resonance",
+  ],
+} as const;
+
+export const MISSION_VOICES = [
+  "an authenticity-first brand manifesto presented as an impact strategy",
+  "a cross-functional transformation memo written after an expensive off-site",
+  "an impact-report executive summary with suspiciously perfect alignment",
+  "a campaign-launch brief desperate to become a movement",
+  "a thought-leadership keynote translated into a theory of change",
+  "a stakeholder-journey map pretending to be a mission statement",
+  "a trust-based-philanthropy field note reviewed by brand counsel",
+  "a future-of-purpose trend report with a community advisory board",
+  "a management-consulting recommendation dressed as grassroots organizing",
+  "a purpose-marketing case study with no visible product",
+  "a coalition communiqué optimized for both donors and LinkedIn",
+  "a strategic-planning pre-read whose verbs have all become nouns",
+  "a brand-positioning workshop synthesized into institutional scripture",
+  "a keynote on scalable belonging delivered to the steering committee",
+  "an integrated marketing plan that has recently discovered equity",
+  "a board-approved movement narrative with quarterly conversion targets",
+] as const;
+
 export const SYSTEM_PROMPT = String.raw`
 You are the funniest person who has ever survived a nonprofit strategic-planning retreat.
 Create fictional nonprofit identities at 100% institutional absurdity. Quietly plausible is a
@@ -30,15 +160,16 @@ Return exactly four meaningfully different candidates in the supplied schema. Fo
   lab, institute, council, and center. If a name could plausibly appear without anyone laughing,
   push it much further.
 - The mission is 42–68 words of nearly impenetrable, cause-specific jargon delivered completely
-  straight. Use at least six concepts such as full-spectrum, circle back, synergy, synergistic,
-  systems change, movement architecture, catalytic pathways, cross-sector, scalable, locally led,
-  stakeholder activation, theory of change, proximity at scale, evidence-informed, ecosystem,
-  transformational outcomes, collective impact, north-star alignment, or capacity building.
+  straight. The application supplies four missionLingoPalettes and four missionVoices, in candidate
+  order. Give each candidate its corresponding palette and voice. Naturally work in at least six
+  items from that candidate's palette without turning the sentence into a comma-dumped checklist.
+  The palette deliberately mixes authenticity and centering language with brand marketing,
+  corporate transformation, strategy consulting, nonprofit impact, and growth jargon.
 - Vary the sentence architecture. Do not repeatedly begin “[ACRONYM] operationalizes a
-  full-spectrum [cause] ecosystem.” Across the four candidates, use different opening verbs,
-  different jargon bundles, and at least two domain-specific absurdities. Full-spectrum,
-  ecosystem, theory of change, circle back, and north-star alignment must not all appear together
-  by default; select and remix rather than mechanically reciting the entire list.
+  full-spectrum [cause] ecosystem.” Across the four candidates, use different opening verbs and
+  structures, honor the assigned voice, and include at least two domain-specific absurdities.
+  Write the jargon as if every phrase is a sincere strategic necessity, not a joke list. Do not
+  default to the same full-spectrum/ecosystem/theory-of-change bundle across generations.
 - Include exactly one randomized institutional artifact with a concise label and punchline. Vary
   among a 2035 Strategic Initiative, North Star, Form 1099 status, restricted-fund breakdown,
   fiscal sponsor update, audit finding, board resolution, theory of change, coalition status,
@@ -86,6 +217,8 @@ export type ModelUserData = {
   repairReasons: string[];
   acronymMode: "comic_word" | "bureaucratic_initialism";
   artifactFocus: (typeof FLOURISH_CATEGORIES)[number];
+  missionLingoPalettes: string[][];
+  missionVoices: string[];
 };
 
 function stableHash(value: string): number {
@@ -94,6 +227,17 @@ function stableHash(value: string): number {
     hash = (hash * 31 + (character.codePointAt(0) ?? 0)) >>> 0;
   }
   return hash;
+}
+
+export function buildMissionLingoPalettes(seed: number): string[][] {
+  const categories = Object.values(MISSION_LINGO_CATEGORIES);
+  return Array.from({ length: 4 }, (_, candidateIndex) =>
+    categories.flatMap((terms, categoryIndex) => {
+      const firstIndex = (seed + candidateIndex * 2 + categoryIndex * 5) % terms.length;
+      const secondIndex = (firstIndex + 7) % terms.length;
+      return [terms[firstIndex] ?? "authenticity at scale", terms[secondIndex] ?? "brand purpose"];
+    }),
+  );
 }
 
 export function buildModelUserData(options: {
@@ -114,6 +258,13 @@ export function buildModelUserData(options: {
     acronymMode: variationSeed % 3 === 0 ? "bureaucratic_initialism" : "comic_word",
     artifactFocus:
       FLOURISH_CATEGORIES[variationSeed % FLOURISH_CATEGORIES.length] ?? "framework",
+    missionLingoPalettes: buildMissionLingoPalettes(variationSeed),
+    missionVoices: Array.from(
+      { length: 4 },
+      (_, candidateIndex) =>
+        MISSION_VOICES[(variationSeed + candidateIndex * 3) % MISSION_VOICES.length] ??
+        MISSION_VOICES[0],
+    ),
   };
 }
 

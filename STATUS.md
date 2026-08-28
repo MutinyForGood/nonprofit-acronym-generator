@@ -79,6 +79,9 @@ Complete — all six milestones and the definition of done have been validated.
 - Initialized the user-created public GitHub repository locally on `main` and created
   the audited initial commit. The remote remains empty until GitHub grants write
   authorization to the local account.
+- Completed revision 7 loading cadence: doubled each rotating loading phrase from
+  1.1 seconds to 2.2 seconds while preserving one-at-a-time replacement and the
+  stable reduced-motion experience.
 
 ## Validation log
 
@@ -142,6 +145,14 @@ Complete — all six milestones and the definition of done have been validated.
 | Deployment | Public `POST /api/generate` | PASS — HTTP 200 in 14.60s |
 | Deployment | Post-deploy `npm run lint` | PASS — `.netlify/**` excluded as generated output |
 | Deployment | Post-deploy `npm run typecheck` | PASS |
+| Revision 7 | `npm run lint` | PASS |
+| Revision 7 | `npm run typecheck` | PASS |
+| Revision 7 | `npm run test:unit` | PASS — 22 tests |
+| Revision 7 | `npm run test:api` | PASS — 9 tests |
+| Revision 7 | `npm run test:e2e` | PASS — 9 flows, including 2.2s replacement cadence |
+| Revision 7 | `npm run test:e2e:visual` | PASS — 3 viewports inspected |
+| Revision 7 | `npm run build` | PASS |
+| Revision 7 | Netlify production deploy | PASS — deploy `6a91aeda99ce0c050776fabe`, public HTTP 200 |
 | 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
 | 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
 | 6 | Built-client secret scan | PASS |

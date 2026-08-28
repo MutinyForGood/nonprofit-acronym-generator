@@ -69,7 +69,7 @@ export function Generator() {
         }
         return index + 1;
       });
-    }, 1_100);
+    }, 2_200);
     return () => window.clearInterval(interval);
   }, [loadingSequence, reducedMotion, view]);
 

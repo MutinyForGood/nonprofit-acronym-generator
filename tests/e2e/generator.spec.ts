@@ -75,7 +75,7 @@ test("custom generation starts at full absurdity and resets cleanly", async ({ p
 });
 
 test("loading messages replace one another instead of accumulating", async ({ page }) => {
-  await mockSuccess(page, 3_000);
+  await mockSuccess(page, 4_800);
   await page.goto("/");
   await page.getByLabel("Your cause").fill("community fridges");
   await page.getByRole("button", { name: /Fund This/ }).click();
@@ -85,7 +85,7 @@ test("loading messages replace one another instead of accumulating", async ({ pa
   const firstMessage = await activeLine.locator("span").last().textContent();
   expect(firstMessage).toBeTruthy();
   await expect(activeLine.locator("span").last()).not.toHaveText(firstMessage ?? "", {
-    timeout: 2_500,
+    timeout: 3_000,
   });
   await expect(activeLine).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "BLOAT" })).toBeVisible();

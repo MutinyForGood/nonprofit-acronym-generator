@@ -75,7 +75,8 @@ the app for high-volume or abuse-sensitive production traffic.
   causes. Questions rotate on reset and placeholders rotate while the input is idle.
 - `src/lib/loading-copy.ts` contains more than 130 nonprofit-insider loading lines and
   the randomized staged-sequence builder. The interface replaces one status at a time;
-  reduced-motion users receive one stable, non-animated status.
+  each status remains visible for approximately 2.2 seconds, and reduced-motion users
+  receive one stable, non-animated status.
 - `src/server/prompt.ts` is the single immutable generation prompt. Raw cause text is
   serialized into a separate user message and is always treated as untrusted data.
   A stable server-side variation seed rotates comic-word versus bureaucratic-

@@ -1,0 +1,177 @@
+# N.A.G. implementation status
+
+Last updated: 2026-08-27
+
+## Current milestone
+
+Complete — all six milestones and the definition of done have been validated.
+
+## Completed
+
+- Inspected the repository: it is an empty seed containing only the supplied brief.
+- Read the complete 1,037-line build brief and extracted its product, API, design,
+  accessibility, testing, live-evaluation, and documentation requirements.
+- Confirmed the local runtime (`node v25.4.0`, `npm 11.7.0`).
+- Confirmed from current official documentation that Next.js 16 supports the App
+  Router/Node 20.9+ baseline and that `gpt-5.6-terra` supports the Responses API and
+  Structured Outputs.
+- Created `PLAN.md` with milestone acceptance criteria and validation commands.
+- Validated the milestone 1 project-file baseline.
+- Located an existing `OPENAI_API_KEY` in an authorized prior-project environment;
+  its value has not been copied, printed, or committed. It will be sourced only for
+  the capped live evaluation.
+- Implemented the complete responsive landing, loading, result, error, retry,
+  cancellation, and reset experience.
+- Added the typed loading-copy bank and staged sequence builder with reduced-motion
+  behavior and polite live-region status.
+- Implemented the server-only Responses API provider, Structured Outputs schema,
+  immutable system prompt, request normalization, exact acronym validation,
+  deterministic ranking, one repair attempt, timeout, safe errors, and rate-limit seam.
+- Added unit and API contract suites plus full mocked Playwright flows, including
+  duplicate-submission prevention, reset during in-flight work, keyboard order, and
+  320px overflow coverage.
+- Captured and visually inspected landing/result states at 1440×900, 768×1024, and
+  390×844. Tightened the short-desktop result so the card and actions fit in the
+  target viewport; removed the development indicator from verification images.
+- Ran the live `gpt-5.6-terra` evaluation: 13/13 cases completed in 13/15 allowed
+  calls with no repairs, failures, repeats, malformed mappings, duplicated
+  flourishes, repeated mission openings, or overlong missions.
+- Completed README setup, architecture, privacy, evaluation, validation, deployment,
+  and demo documentation.
+- Removed unused browser-test dependencies, reran the entire validation stack, and
+  confirmed the optimized client bundles contain no API-key variable or key-shaped
+  material.
+- Completed the post-launch full-absurdity revision: linked the Mutiny masthead,
+  replaced the landing hierarchy with rotating insider questions/examples, changed
+  the CTA to “Fund This,” removed result metadata and incremental reroll, and reduced
+  the result to one “Launch Another Nonprofit” action.
+- Added 36 landing questions, 48 rotating cause examples, persistent session acronym
+  avoidance, deterministic acronym-mode rotation, and deterministic artifact-category
+  rotation.
+- Reworked generation to reject earnest word acronyms, prefer absurd words or cold
+  initialisms, require 42–68 words of jargon, and produce exactly one sharper 2035,
+  1099, fiscal, board, coalition, funding, gala, or capacity artifact.
+- Re-ran the capped live evaluation after qualitative iteration: 13/13 valid outputs,
+  7 comic words, 6 initialisms, 0 session repeats, 0 duplicate flourishes, 0 repeated
+  openings, 0 repairs, and 0 errors in 13/15 allowed calls.
+- Completed revision 3 copy cleanup: removed the landing suggestion shelf and its
+  “Try”/“More crises” controls, removed both footer disclaimers, and replaced the
+  “dry girlies” placeholder while retaining the rotating headline and deeper example
+  bank.
+- Completed revision 4 header interaction: enlarged and precisely centered N.A.G.,
+  animated each initial into “Nonprofit Acronym Generator” on desktop hover and
+  keyboard focus, and retained the compact centered mark on touch/mobile layouts.
+- Completed revision 5 timeout repair: made Terra low reasoning explicit, raised the
+  server timeout from 25 to 45 seconds, raised the browser timeout from 32 to 50
+  seconds, and rejected invalid reasoning configuration at startup. A real localhost
+  generation returned HTTP 200 with FUDGE in 13.37 seconds after two prior requests
+  had timed out at exactly 25 seconds.
+- Completed revision 6 loading experience: expanded the copy library to 142 unique
+  lines across 12 nonprofit-insider topics, removed the fixed first-run path, and now
+  samples a fresh 12-message sequence for every full-absurdity generation. Messages
+  replace one another in a single atomic polite live region instead of accumulating;
+  reduced-motion users receive one stable message.
+- Deployment is in progress for the user-created public GitHub repository
+  `MutinyForGood/nonprofit-acronym-generator`, followed by a Netlify production
+  deployment. The repository is confirmed empty and `.env.local` remains ignored.
+
+## Validation log
+
+| Milestone | Command | Result |
+| --- | --- | --- |
+| 1 | `test -f PLAN.md && test -f STATUS.md` | PASS |
+| 2–4 | `npm run typecheck` | PASS |
+| 2–4 | `npm run lint` | PASS |
+| 2–4 | `npm run test:unit` | PASS — superseded by 21-test revision suite |
+| 4 | `npm run test:api` | PASS — 8 tests |
+| 5 | `npm run test:e2e` | PASS — 7 tests, 3 visual-only tests skipped as designed |
+| 5 | `npm run test:e2e:visual` | PASS — 3 viewports, 6 screenshots inspected |
+| 6 | `npm run eval:live` | PASS — 13/13 outputs, 13 model calls |
+| 6 | `npm run lint` | PASS |
+| 6 | `npm run typecheck` | PASS |
+| 6 | `npm test` | PASS — superseded by the post-launch revision validation below |
+| Revision 2 | `npm run test:unit` | PASS — 21 tests |
+| Revision 2 | `npm run test:api` | PASS — 8 tests |
+| Revision 2 | `npm run test:e2e` | PASS — 7 flows |
+| Revision 2 | `npm run test:e2e:visual` | PASS — 3 viewports |
+| Revision 2 | `npm run eval:live` | PASS — 13/13, 13 calls, no repairs |
+| Revision 2 | `npm run lint` | PASS |
+| Revision 2 | `npm run typecheck` | PASS |
+| Revision 2 | `npm test` | PASS — 21 unit, 8 API, 7 browser |
+| Revision 2 | `npm run build` | PASS |
+| Revision 2 | Built-client secret scan | PASS |
+| Revision 3 | `npm run lint` | PASS |
+| Revision 3 | `npm run typecheck` | PASS |
+| Revision 3 | `npm run test:unit` | PASS — 21 tests |
+| Revision 3 | `npm run test:api` | PASS — 8 tests |
+| Revision 3 | `npm run test:e2e` | PASS — 7 flows |
+| Revision 3 | `npm run test:e2e:visual` | PASS — 3 viewports inspected |
+| Revision 3 | `npm run build` | PASS |
+| Revision 3 | Built-client secret scan | PASS |
+| Revision 4 | `npm run lint` | PASS |
+| Revision 4 | `npm run typecheck` | PASS |
+| Revision 4 | `npm run test:unit` | PASS — 21 tests |
+| Revision 4 | `npm run test:api` | PASS — 8 tests |
+| Revision 4 | `npm run test:e2e` | PASS — 8 flows, including centered expansion |
+| Revision 4 | `npm run test:e2e:visual` | PASS — compact/expanded desktop plus tablet/mobile |
+| Revision 4 | `npm run build` | PASS |
+| Revision 4 | Built-client secret scan | PASS |
+| Revision 5 | `npm run lint` | PASS |
+| Revision 5 | `npm run typecheck` | PASS |
+| Revision 5 | `npm run test:unit` | PASS — 21 tests |
+| Revision 5 | `npm run test:api` | PASS — 9 tests |
+| Revision 5 | `npm run test:e2e` | PASS — 8 flows |
+| Revision 5 | Live `POST /api/generate` | PASS — HTTP 200 in 13.37s |
+| Revision 5 | `npm run build` | PASS |
+| Revision 5 | Built-client secret scan | PASS |
+| Revision 6 | `npm run lint` | PASS |
+| Revision 6 | `npm run typecheck` | PASS |
+| Revision 6 | `npm run test:unit` | PASS — 22 tests |
+| Revision 6 | `npm run test:api` | PASS — 9 tests |
+| Revision 6 | `npm run test:e2e` | PASS — 9 flows, including one-at-a-time replacement |
+| Revision 6 | `npm run test:e2e:visual` | PASS — landing/loading/result at 3 viewports |
+| Revision 6 | `npm run build` | PASS |
+| Revision 6 | Built-client secret scan | PASS |
+| 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
+| 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
+| 6 | Built-client secret scan | PASS |
+
+## Decisions
+
+- Build from scratch with Next.js 16, React 19, strict TypeScript, Zod, the official
+  OpenAI SDK, Vitest, and Playwright.
+- Use an editorial, type-led design with no generated or decorative imagery.
+- Use deterministic mocked generation for automated tests and reserve real API use
+  for the capped, opt-in live evaluation.
+- Pin ESLint 9 for compatibility with the current `eslint-config-next`; ESLint 10
+  currently breaks the bundled React rule context API.
+- Use Terra low reasoning for the latency-sensitive interaction. A one-cause probe
+  measured Terra medium at 28.86s/$0.026696, Terra low at 13.28s/$0.012798, and Luna
+  low at 11.07s/$0.001305; the follow-up production-path request confirmed Terra low
+  at 13.37 seconds without sacrificing the existing validation pipeline.
+
+## Known limitations / blockers
+
+- Application implementation has no critical issue or blocker. Deployment currently
+  needs GitHub authorization with write access to the new repository; the connected
+  GitHub surfaces are read-only and the local CLI is authenticated as `watchatthis`.
+- The bundled in-memory rate limiter is deliberately best effort and not shared
+  across serverless instances. README documents replacing it with a durable store
+  for high-volume production use.
+- The authorized `OPENAI_API_KEY` was copied from AI STOCK DASH into the Git-ignored
+  local `.env.local` with owner-only permissions (`600`). It was never printed or
+  added to a tracked file.
+
+## Visual evidence
+
+- `test-results/visual--visual-desktop-1440x900-landing-and-result-chromium/`
+- `test-results/visual--visual-tablet-768x1024-landing-and-result-chromium/`
+- `test-results/visual--visual-mobile-390x844-landing-and-result-chromium/`
+
+The landing and result images in each directory were inspected after the final
+short-desktop layout repair. Generated screenshots are ignored by Git.
+
+## Demo
+
+Run `npm run dev`, open `http://localhost:3000`, enter a cause, then use
+“Launch Another Nonprofit” to reset into another rotating landing-copy combination.

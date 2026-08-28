@@ -1,0 +1,17 @@
+export const LIVE_EVAL_FIXTURES = [
+  "clean water",
+  "human trafficking",
+  "lonely seniors",
+  "shoes for children",
+  "arts education",
+  "affordable housing",
+  "food insecurity",
+  "animal rescue",
+  "maternal health",
+  "democracy",
+  "public libraries",
+  "youth sports",
+  "refugee legal aid",
+  "urban tree canopy",
+  "helping formerly incarcerated mothers start businesses",
+] as const;

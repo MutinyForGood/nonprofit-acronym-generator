@@ -201,7 +201,9 @@ To recreate or update the deployment:
    narrow mobile viewport.
 
 The initial production deployment was published with Netlify CLI to site ID
-`4c9be158-61fb-4653-a3cc-99472f26789f`. Future deployments can run:
+`4c9be158-61fb-4653-a3cc-99472f26789f`. The site is now connected to the public
+GitHub repository and automatically builds pushes to `main`. A manual production
+deployment remains available when needed:
 
 ```bash
 npx netlify-cli deploy --build --prod --site 4c9be158-61fb-4653-a3cc-99472f26789f

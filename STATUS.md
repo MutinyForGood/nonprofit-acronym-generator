@@ -76,9 +76,12 @@ Complete — all six milestones and the definition of done have been validated.
   page and server route, the landing page returned HTTP 200, and a live production
   generation returned HTTP 200 with a schema-valid CDCI identity in 14.60 seconds.
   The OpenAI key is stored as a secret production-scoped Netlify variable.
-- Initialized the user-created public GitHub repository locally on `main` and created
-  the audited initial commit. The remote remains empty until GitHub grants write
-  authorization to the local account.
+- Published the audited `main` history to the user-created public GitHub repository,
+  `MutinyForGood/nonprofit-acronym-generator`, and verified the local and remote
+  commit SHAs match.
+- Connected the existing Netlify production site to that GitHub repository. Netlify
+  added its deploy key and notification hooks, watches `main`, and now builds every
+  push with `npm run build` through the Next.js adapter.
 - Completed revision 7 loading cadence: doubled each rotating loading phrase from
   1.1 seconds to 2.2 seconds while preserving one-at-a-time replacement and the
   stable reduced-motion experience.
@@ -200,6 +203,8 @@ Complete — all six milestones and the definition of done have been validated.
 | Revision 10 | Netlify production deploy | PASS — deploy `6a91b658b551c9424d93a8bf` |
 | Revision 10 | Public same-cause variation | PASS — BOGUS then STOMP with different names and mission bundles |
 | Revision 10 | Public two-request concurrency | PASS — BAGEL and HUFF, both HTTP 200 in 9.67s/13.13s |
+| Release | GitHub `main` verification | PASS — local and remote SHA `1d8d303ccf0adeeb60830d08b0e533650bf8ec04` |
+| Release | Netlify Git integration | PASS — GitHub deploy key and notification hooks configured for `main` |
 | 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
 | 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
 | 6 | Built-client secret scan | PASS |
@@ -221,8 +226,7 @@ Complete — all six milestones and the definition of done have been validated.
 ## Known limitations / blockers
 
 - The application is live with no critical implementation or deployment blocker.
-  Continuous Git-backed deploys are pending GitHub write authorization: the connected
-  GitHub surfaces are read-only and the local CLI is authenticated as `watchatthis`.
+  Continuous Git-backed deploys are active from the public GitHub `main` branch.
 - The bundled in-memory rate limiter is deliberately best effort and not shared
   across serverless instances. README documents replacing it with a durable store
   for high-volume production use.

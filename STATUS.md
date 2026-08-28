@@ -71,9 +71,14 @@ Complete — all six milestones and the definition of done have been validated.
   samples a fresh 12-message sequence for every full-absurdity generation. Messages
   replace one another in a single atomic polite live region instead of accumulating;
   reduced-motion users receive one stable message.
-- Deployment is in progress for the user-created public GitHub repository
-  `MutinyForGood/nonprofit-acronym-generator`, followed by a Netlify production
-  deployment. The repository is confirmed empty and `.env.local` remains ignored.
+- Completed the first Netlify production deployment at
+  `https://nonprofit-acronym-generator.netlify.app`. Netlify packaged the Next.js
+  page and server route, the landing page returned HTTP 200, and a live production
+  generation returned HTTP 200 with a schema-valid CDCI identity in 14.60 seconds.
+  The OpenAI key is stored as a secret production-scoped Netlify variable.
+- Initialized the user-created public GitHub repository locally on `main` and created
+  the audited initial commit. The remote remains empty until GitHub grants write
+  authorization to the local account.
 
 ## Validation log
 
@@ -132,6 +137,11 @@ Complete — all six milestones and the definition of done have been validated.
 | Revision 6 | `npm run test:e2e:visual` | PASS — landing/loading/result at 3 viewports |
 | Revision 6 | `npm run build` | PASS |
 | Revision 6 | Built-client secret scan | PASS |
+| Deployment | Netlify production build/deploy | PASS — deploy `6a91ad20674c4ed26d9c8b4e` |
+| Deployment | Public `GET /` | PASS — HTTP 200 |
+| Deployment | Public `POST /api/generate` | PASS — HTTP 200 in 14.60s |
+| Deployment | Post-deploy `npm run lint` | PASS — `.netlify/**` excluded as generated output |
+| Deployment | Post-deploy `npm run typecheck` | PASS |
 | 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
 | 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
 | 6 | Built-client secret scan | PASS |
@@ -152,8 +162,8 @@ Complete — all six milestones and the definition of done have been validated.
 
 ## Known limitations / blockers
 
-- Application implementation has no critical issue or blocker. Deployment currently
-  needs GitHub authorization with write access to the new repository; the connected
+- The application is live with no critical implementation or deployment blocker.
+  Continuous Git-backed deploys are pending GitHub write authorization: the connected
   GitHub surfaces are read-only and the local CLI is authenticated as `watchatthis`.
 - The bundled in-memory rate limiter is deliberately best effort and not shared
   across serverless instances. README documents replacing it with a durable store

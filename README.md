@@ -8,6 +8,10 @@ The application is a one-page Next.js microsite built for Mutiny. Its satire tar
 funding structures, boards, measurement culture, donor language, and impossible
 staffing expectations—not people experiencing the cause.
 
+Production: [nonprofit-acronym-generator.netlify.app](https://nonprofit-acronym-generator.netlify.app)
+
+Source repository: [MutinyForGood/nonprofit-acronym-generator](https://github.com/MutinyForGood/nonprofit-acronym-generator)
+
 ## Requirements
 
 - Node.js 20.9 or newer
@@ -170,14 +174,29 @@ The evaluator never writes API secrets or provider authorization data.
 
 ## Deployment
 
-The project is ready for a standard Vercel Next.js deployment:
+The production site is deployed on Netlify at
+[nonprofit-acronym-generator.netlify.app](https://nonprofit-acronym-generator.netlify.app).
+Netlify automatically packages the App Router page and `/api/generate` server route
+with its current Next.js runtime.
 
-1. Import the repository into Vercel.
-2. Add `OPENAI_API_KEY` as a protected server environment variable.
-3. Optionally set `OPENAI_MODEL` and the timeout/rate-limit controls above.
+To recreate or update the deployment:
+
+1. Import `MutinyForGood/nonprofit-acronym-generator` into Netlify, or link this
+   checkout with the Netlify CLI.
+2. Add `OPENAI_API_KEY` as a secret production environment variable.
+3. Set `OPENAI_MODEL`, `OPENAI_REASONING_EFFORT`, and the timeout/rate-limit controls
+   shown above.
 4. Use the default build command, `npm run build`.
-5. After deployment, submit a cause and exercise reset, timeout/error retry, and a
+5. Publish the `.next` output through Netlify's Next.js adapter.
+6. After deployment, submit a cause and exercise reset, timeout/error retry, and a
    narrow mobile viewport.
+
+The initial production deployment was published with Netlify CLI to site ID
+`4c9be158-61fb-4653-a3cc-99472f26789f`. Future deployments can run:
+
+```bash
+npx netlify-cli deploy --build --prod --site 4c9be158-61fb-4653-a3cc-99472f26789f
+```
 
 Do not add `NEXT_PUBLIC_` to the API key. Do not commit `.env.local`, generated
 evaluation reports, Playwright browser profiles, or test/build artifacts.

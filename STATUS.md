@@ -92,6 +92,14 @@ Complete — all six milestones and the definition of done have been validated.
   16-word subset per request. All comic words now receive equal structural scoring.
   Live samples produced GRUNT, PUFF, WHOMP, and ZOOM instead of recurring FUDGE/HONK.
   Artifact guidance and validation were also tightened to avoid character-limit clips.
+- Completed revision 10 deep generation variety: expanded mission language to 250
+  equally eligible phrases across eight categories, added 120 institutional name terms
+  and 48 mission voices, and introduced fresh server-side entropy for every request.
+  Category-balanced mission and name palettes are shuffled before prompting, removing
+  the positional bias that made early authenticity and brand phrases recur. Previously
+  common phrases such as “brand salience” remain available but carry no bonus or fixed
+  position. Three identical-cause live probes produced BINGO, PANTS, and CPRI with
+  different names, structures, and jargon bundles.
 
 ## Validation log
 
@@ -182,6 +190,16 @@ Complete — all six milestones and the definition of done have been validated.
 | Revision 9 | `npm run build` | PASS |
 | Revision 9 | Netlify production deploy | PASS — deploy `6a91b3f9ad48163053551e5e` |
 | Revision 9 | Public `POST /api/generate` | PASS — TOOT in 19.46s with a complete artifact |
+| Revision 10 | `npm run lint` | PASS |
+| Revision 10 | `npm run typecheck` | PASS |
+| Revision 10 | `npm run test:unit` | PASS — 33 tests |
+| Revision 10 | `npm run test:api` | PASS — 9 tests |
+| Revision 10 | Same-cause live variation | PASS — BINGO, PANTS, and CPRI; no repeated mission bundle |
+| Revision 10 | `npm run test:e2e` | PASS — 9 flows |
+| Revision 10 | `npm run build` | PASS |
+| Revision 10 | Netlify production deploy | PASS — deploy `6a91b658b551c9424d93a8bf` |
+| Revision 10 | Public same-cause variation | PASS — BOGUS then STOMP with different names and mission bundles |
+| Revision 10 | Public two-request concurrency | PASS — BAGEL and HUFF, both HTTP 200 in 9.67s/13.13s |
 | 6 | `npm run build` | PASS — static `/`, dynamic `/api/generate` |
 | 6 | `npm audit --omit=dev` | PASS — 0 vulnerabilities |
 | 6 | Built-client secret scan | PASS |

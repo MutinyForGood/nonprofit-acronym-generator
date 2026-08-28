@@ -16,6 +16,7 @@ export type ProviderRequest = {
   absurdityLevel: number;
   previousAcronyms: string[];
   repairReasons?: string[];
+  variationSeed?: number;
   signal?: AbortSignal;
 };
 

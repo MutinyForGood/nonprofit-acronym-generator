@@ -74,18 +74,20 @@ the app for high-volume or abuse-sensitive production traffic.
 - `src/lib/landing-copy.ts` contains 36 insider questions and 48 rotating example
   causes. Questions rotate on reset and placeholders rotate while the input is idle.
 - `src/lib/acronym-copy.ts` contains 131 unique comic-word acronyms. A deterministic
-  server-side shuffle supplies only 16 per request, so the model receives a fresh
-  working set instead of repeatedly anchoring on a few static examples.
+  shuffle driven by fresh server-side entropy supplies only 16 per request, so the
+  model receives a new working set instead of repeatedly anchoring on static examples.
 - `src/lib/loading-copy.ts` contains more than 130 nonprofit-insider loading lines and
   the randomized staged-sequence builder. The interface replaces one status at a time;
   each status remains visible for approximately 2.2 seconds, and reduced-motion users
   receive one stable, non-animated status.
 - `src/server/prompt.ts` is the single immutable generation prompt. Raw cause text is
   serialized into a separate user message and is always treated as untrusted data.
-  A stable server-side variation seed rotates comic-word versus bureaucratic-
-  initialism mode and the requested institutional-artifact category. It also maintains
-  a 96-term corporate/nonprofit/marketing lexicon and assigns four category-balanced
-  12-term mission palettes plus distinct writing voices on every model request.
+  A fresh server-side variation seed rotates comic-word versus bureaucratic-initialism
+  mode and the requested institutional-artifact category—even when the same cause is
+  submitted in a new session. It maintains 250 corporate/nonprofit/marketing phrases,
+  120 institutional name-building terms, and 48 writing voices. Every request gets
+  four shuffled, category-balanced 16-term mission palettes and four shuffled 12-term
+  name palettes; no phrase or category is favored by its position.
 - `src/server/openai-provider.ts` contains the Responses API and Structured Outputs
   boundary. It asks for four candidates in one call.
 - `src/lib/candidate.ts` validates letter-map integrity, mapped-word order, acronym

@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { conciseFailureReasons, selectCandidate } from "@/lib/candidate";
 import { GenerationError } from "@/lib/errors";
 import type { GenerateRequest, PublicGeneration } from "@/lib/schemas";
@@ -8,7 +9,8 @@ export async function generateIdentity(
   provider: GenerationProvider,
   signal?: AbortSignal,
 ): Promise<PublicGeneration> {
-  const firstResponse = await provider.generate({ ...request, signal });
+  const variationSeed = randomInt(0, 0x1_0000_0000);
+  const firstResponse = await provider.generate({ ...request, variationSeed, signal });
   const firstSelection = selectCandidate(firstResponse.candidates, request.previousAcronyms);
 
   if (firstSelection.candidate) {
@@ -20,7 +22,12 @@ export async function generateIdentity(
   }
 
   const repairReasons = conciseFailureReasons(firstSelection.failures);
-  const repairResponse = await provider.generate({ ...request, repairReasons, signal });
+  const repairResponse = await provider.generate({
+    ...request,
+    repairReasons,
+    variationSeed,
+    signal,
+  });
   const repairSelection = selectCandidate(repairResponse.candidates, request.previousAcronyms);
 
   if (!repairSelection.candidate) {
